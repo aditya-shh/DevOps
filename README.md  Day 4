@@ -1,0 +1,1562 @@
+
+# Section 04 – Linux | Decoding DevOps
+
+> Complete Linux study notes for the **Decoding DevOps – From Basics to Advanced Projects with AI** course by **Imran Teli**.
+
+Linux is one of the most important foundations of DevOps. These notes cover Linux fundamentals, essential commands, file management, users and groups, permissions, package management, services, processes, networking, and practical exercises.
+
+---
+
+## Table of Contents
+
+1. [Introduction to Linux](#1-introduction-to-linux)
+2. [Linux Filesystem Structure](#2-linux-filesystem-structure)
+3. [Basic Linux Commands](#3-basic-linux-commands)
+4. [Vim Editor](#4-vim-editor)
+5. [Linux File Types](#5-linux-file-types)
+6. [Linux Filters and Text Processing](#6-linux-filters-and-text-processing)
+7. [Redirection and Pipes](#7-redirection-and-pipes)
+8. [Linux Users and Groups](#8-linux-users-and-groups)
+9. [Linux File Permissions](#9-linux-file-permissions)
+10. [Sudo and Root User](#10-sudo-and-root-user)
+11. [Linux Package Management](#11-linux-package-management)
+12. [Linux Services](#12-linux-services)
+13. [Linux Processes](#13-linux-processes)
+14. [Archiving and Compression](#14-archiving-and-compression)
+15. [Ubuntu System Commands](#15-ubuntu-system-commands)
+16. [Other Essential Commands](#16-other-essential-linux-commands)
+17. [DevOps Command Combinations](#17-important-commands-for-devops)
+18. [Linux Command Cheat Sheet](#18-linux-command-cheat-sheet)
+19. [Practical Linux Labs](#19-practical-linux-lab-exercises)
+20. [Linux Interview Questions](#20-linux-interview-questions)
+21. [Important Differences](#21-important-differences)
+22. [Learning Checklist](#22-learning-checklist)
+
+---
+
+## 1. Introduction to Linux
+
+### What is Linux?
+
+Linux is an open-source, Unix-like operating system. It is widely used in servers, cloud infrastructure, containers, and software development.
+
+### Popular Linux Distributions
+
+| Distribution | Description |
+|---|---|
+| Ubuntu | Beginner-friendly Linux distribution |
+| Debian | Stable Linux distribution |
+| CentOS | Enterprise-oriented Linux distribution |
+| RHEL | Red Hat Enterprise Linux |
+| Rocky Linux | Enterprise-compatible Linux distribution |
+| Fedora | Community Linux distribution sponsored by Red Hat |
+| Arch Linux | Lightweight and highly customizable distribution |
+
+### Why is Linux Important in DevOps?
+
+- Most cloud servers run Linux.
+- Docker containers commonly use Linux-based images.
+- Kubernetes nodes commonly run Linux.
+- Jenkins and other CI/CD tools run on Linux.
+- DevOps engineers use Linux to manage servers.
+- Shell scripts automate repetitive tasks.
+
+### Important Linux Concepts
+
+| Term | Meaning |
+|---|---|
+| Kernel | Core of the operating system |
+| Shell | Interface between the user and kernel |
+| Terminal | Application used to access a shell |
+| CLI | Command Line Interface |
+| GUI | Graphical User Interface |
+| Root | Superuser with administrative privileges |
+| Distribution | Linux kernel combined with system tools and packages |
+| Repository | Location where software packages are maintained |
+
+### Linux vs Windows
+
+| Linux | Windows |
+|---|---|
+| Open-source | Mostly proprietary |
+| Commonly used for servers | Commonly used for desktops |
+| Supports CLI and GUI | Supports GUI, PowerShell and CMD |
+| Case-sensitive filenames | Usually case-insensitive filenames |
+| Uses `/` in directory paths | Uses `\` in directory paths |
+| Multiple distributions | Different Windows editions |
+
+---
+
+## 2. Linux Filesystem Structure
+
+Linux follows a hierarchical filesystem structure. Everything starts from the root directory `/`.
+
+### Important Linux Directories
+
+| Directory | Function |
+|---|---|
+| `/` | Root of the entire filesystem |
+| `/root` | Home directory of root user |
+| `/home` | Home directories of normal users |
+| `/bin` | Essential user commands |
+| `/sbin` | System administration commands |
+| `/etc` | System configuration files |
+| `/var` | Variable data such as logs |
+| `/tmp` | Temporary files |
+| `/usr` | Applications, utilities and libraries |
+| `/opt` | Optional third-party software |
+| `/boot` | Bootloader and kernel files |
+| `/dev` | Device files |
+| `/proc` | Virtual filesystem containing process and kernel information |
+| `/sys` | Kernel and device information |
+| `/mnt` | Temporary mount points |
+| `/media` | Removable media mount points |
+| `/lib` | Essential shared libraries |
+
+### Important Difference: `/`, `/root` and `/home`
+
+- `/` – Root directory of the entire filesystem.
+- `/root` – Home directory of the root user.
+- `/home/username` – Home directory of a normal user.
+
+---
+
+## 3. Basic Linux Commands
+
+Linux commands generally follow this structure:
+
+```bash
+command [options] [arguments]
+```
+
+Example:
+
+```bash
+ls -l /home
+```
+
+- `ls` = Command
+- `-l` = Option
+- `/home` = Argument
+
+### 3.1 Navigation Commands
+
+| Command | Function | Example |
+|---|---|---|
+| `pwd` | Displays current directory | `pwd` |
+| `ls` | Lists files and directories | `ls` |
+| `ls -l` | Displays detailed file information | `ls -l` |
+| `ls -a` | Displays hidden files | `ls -a` |
+| `ls -lh` | Displays human-readable file sizes | `ls -lh` |
+| `ls -la` | Displays all files with details | `ls -la` |
+| `cd` | Changes directory | `cd /home` |
+| `cd ..` | Moves one directory backward | `cd ..` |
+| `cd ~` | Moves to home directory | `cd ~` |
+| `cd /` | Moves to root directory | `cd /` |
+| `cd -` | Returns to previous directory | `cd -` |
+
+### Practical Example
+
+```bash
+pwd
+ls
+cd /home
+pwd
+ls -la
+cd ~
+```
+
+### 3.2 File and Directory Management
+
+| Command | Function | Example |
+|---|---|---|
+| `mkdir` | Creates directory | `mkdir devops` |
+| `mkdir -p` | Creates nested directories | `mkdir -p devops/linux/notes` |
+| `touch` | Creates an empty file or updates timestamp | `touch notes.txt` |
+| `cp` | Copies files | `cp a.txt b.txt` |
+| `cp -r` | Copies directories recursively | `cp -r folder backup` |
+| `mv` | Moves files | `mv a.txt /tmp/` |
+| `mv` | Renames files | `mv old.txt new.txt` |
+| `rm` | Removes files | `rm a.txt` |
+| `rm -r` | Removes directories recursively | `rm -r folder` |
+| `rm -f` | Forcefully removes files | `rm -f a.txt` |
+| `rmdir` | Removes empty directories | `rmdir emptyfolder` |
+| `ln` | Creates hard links | `ln file1 file2` |
+| `ln -s` | Creates symbolic links | `ln -s file1 link1` |
+
+### Practical Example
+
+```bash
+mkdir devops
+cd devops
+
+touch linux.txt
+mkdir backup
+
+cp linux.txt backup/
+mv linux.txt linux-notes.txt
+
+ls -l
+```
+
+> **Warning:** `rm -rf` can permanently delete files and directories without confirmation. Always verify the path before executing it.
+
+### 3.3 Viewing File Contents
+
+| Command | Function | Example |
+|---|---|---|
+| `cat` | Displays complete file content | `cat notes.txt` |
+| `less` | Views large files page by page | `less notes.txt` |
+| `more` | Displays content one page at a time | `more notes.txt` |
+| `head` | Displays first 10 lines | `head notes.txt` |
+| `head -n 5` | Displays first 5 lines | `head -n 5 notes.txt` |
+| `tail` | Displays last 10 lines | `tail notes.txt` |
+| `tail -n 20` | Displays last 20 lines | `tail -n 20 notes.txt` |
+| `tail -f` | Continuously follows new log entries | `tail -f app.log` |
+| `nl` | Displays line numbers | `nl notes.txt` |
+| `wc` | Counts lines, words and bytes | `wc notes.txt` |
+| `wc -l` | Counts lines | `wc -l notes.txt` |
+| `file` | Identifies file type | `file notes.txt` |
+
+**DevOps Example:**
+
+```bash
+tail -f /var/log/syslog
+```
+
+Continuously displays new log entries as they are written.
+
+---
+
+## 4. Vim Editor
+
+Vim is a command-line text editor used to create and modify files directly from a Linux terminal.
+
+### Open or Create a File
+
+```bash
+vim filename.txt
+```
+
+### Install Vim
+
+Ubuntu/Debian:
+
+```bash
+sudo apt update
+sudo apt install vim
+```
+
+CentOS/RHEL/Rocky:
+
+```bash
+sudo dnf install vim
+```
+
+### Three Main Vim Modes
+
+| Mode | Function |
+|---|---|
+| Normal Mode | Navigate and execute commands |
+| Insert Mode | Insert or edit text |
+| Visual Mode | Select text |
+
+### Important Vim Commands
+
+| Command | Function |
+|---|---|
+| `i` | Insert before cursor |
+| `a` | Insert after cursor |
+| `o` | Open new line below |
+| `O` | Open new line above |
+| `Esc` | Return to Normal mode |
+| `:w` | Save file |
+| `:q` | Quit Vim |
+| `:wq` | Save and quit |
+| `:q!` | Quit without saving |
+| `dd` | Delete current line |
+| `yy` | Copy current line |
+| `p` | Paste after cursor |
+| `u` | Undo |
+| `Ctrl + r` | Redo |
+| `x` | Delete character |
+| `gg` | Move to first line |
+| `G` | Move to last line |
+| `/word` | Search for word |
+| `n` | Next search result |
+| `N` | Previous search result |
+| `v` | Enter Visual mode |
+
+### Practical Vim Exercise
+
+```bash
+vim devops.txt
+```
+
+1. Press `i`.
+2. Type `I am learning Linux for DevOps`.
+3. Press `Esc`.
+4. Type `:wq`.
+5. Press Enter.
+
+---
+
+## 5. Linux File Types
+
+Linux identifies files using metadata rather than relying only on filename extensions.
+
+Use:
+
+```bash
+ls -l
+```
+
+The first character indicates the file type.
+
+| Symbol | File Type | Function |
+|---|---|---|
+| `-` | Regular file | Text, image, script, etc. |
+| `d` | Directory | Contains files and directories |
+| `l` | Symbolic link | Points to another file or directory |
+| `c` | Character device | Transfers data character by character |
+| `b` | Block device | Transfers data in blocks |
+| `p` | Named pipe | Communication between processes |
+| `s` | Socket | Communication between processes or services |
+
+### Example
+
+```bash
+ls -l
+```
+
+Possible output:
+
+```text
+-rw-r--r-- file.txt
+drwxr-xr-x projects
+lrwxrwxrwx shortcut -> file.txt
+```
+
+### Create a Symbolic Link
+
+```bash
+ln -s original.txt shortcut.txt
+ls -l
+```
+
+### Hard Link vs Soft Link
+
+| Hard Link | Soft Link |
+|---|---|
+| Points to the same inode | Points to a pathname |
+| Normally works even if original filename is removed | Can become broken if target is removed |
+| Cannot normally cross filesystems | Can cross filesystems |
+| Cannot normally link directories | Can link directories |
+
+---
+
+## 6. Linux Filters and Text Processing
+
+Filters are commands that take input, process it, and produce output.
+
+### 6.1 grep
+
+`grep` searches for matching text inside files.
+
+| Command | Function |
+|---|---|
+| `grep "error" file.txt` | Searches for error |
+| `grep -i "error" file.txt` | Ignores uppercase/lowercase |
+| `grep -n "error" file.txt` | Displays matching line numbers |
+| `grep -v "error" file.txt` | Displays lines without error |
+| `grep -c "error" file.txt` | Counts matching lines |
+| `grep -r "error" folder/` | Searches recursively |
+| `grep -w "error" file.txt` | Searches for whole word |
+| `grep -E "error|fail" file.txt` | Searches using extended patterns |
+
+Example:
+
+```bash
+grep -i "failed" /var/log/syslog
+```
+
+### 6.2 find
+
+`find` searches for files and directories.
+
+| Command | Function |
+|---|---|
+| `find .` | Finds files and directories recursively |
+| `find /home -name "file.txt"` | Finds a file by name |
+| `find . -type f` | Finds regular files |
+| `find . -type d` | Finds directories |
+| `find . -name "*.log"` | Finds log files |
+| `find . -size +100M` | Finds files larger than 100 MB |
+| `find . -mtime -7` | Finds files modified within the last 7 days |
+
+Example:
+
+```bash
+find /var/log -name "*.log"
+```
+
+### 6.3 sed
+
+`sed` is a stream editor used to search, replace and manipulate text.
+
+| Command | Function |
+|---|---|
+| `sed 's/old/new/' file.txt` | Replaces first occurrence per line |
+| `sed 's/old/new/g' file.txt` | Replaces all occurrences per line |
+| `sed -n '1,5p' file.txt` | Displays lines 1 to 5 |
+| `sed -n '/error/p' file.txt` | Displays matching lines |
+| `sed '/error/d' file.txt` | Removes matching lines from output |
+
+Example:
+
+```bash
+sed 's/Linux/Ubuntu/g' notes.txt
+```
+
+### 6.4 awk
+
+`awk` processes text, especially column-based data.
+
+| Command | Function |
+|---|---|
+| `awk '{print $1}' file.txt` | Displays first column |
+| `awk '{print $2}' file.txt` | Displays second column |
+| `awk '{print $1,$3}' file.txt` | Displays first and third columns |
+| `awk 'NR==1' file.txt` | Displays first line |
+| `awk 'NR>1' file.txt` | Displays lines after first |
+| `awk '{print NR,$0}' file.txt` | Displays line number and content |
+
+Example:
+
+```bash
+df -h | awk '{print $1,$5}'
+```
+
+### 6.5 Other Useful Filter Commands
+
+| Command | Function |
+|---|---|
+| `sort` | Sorts lines alphabetically |
+| `sort -n` | Sorts numerically |
+| `sort -r` | Reverses sorting order |
+| `uniq` | Removes adjacent duplicate lines |
+| `uniq -c` | Counts adjacent duplicate lines |
+| `cut -d: -f1 file` | Extracts first colon-separated field |
+| `tr` | Translates or deletes characters |
+| `tee` | Writes input to file and standard output |
+| `xargs` | Converts input into command arguments |
+
+Examples:
+
+```bash
+sort names.txt
+sort numbers.txt -n
+sort names.txt | uniq
+cat /etc/passwd | cut -d: -f1
+echo "hello" | tr 'a-z' 'A-Z'
+```
+
+**Note:** `uniq` removes only adjacent duplicates. Use `sort file.txt | uniq` to remove duplicates throughout a file.
+
+---
+
+## 7. Redirection and Pipes
+
+Linux uses three standard input/output streams.
+
+| Stream | Number | Meaning |
+|---|---|---|
+| STDIN | 0 | Standard Input |
+| STDOUT | 1 | Standard Output |
+| STDERR | 2 | Standard Error |
+
+### Redirection Operators
+
+| Operator | Function | Example |
+|---|---|---|
+| `>` | Overwrites output file | `ls > output.txt` |
+| `>>` | Appends output | `date >> output.txt` |
+| `<` | Takes input from a file | `sort < names.txt` |
+| `2>` | Redirects errors | `ls missing 2> error.txt` |
+| `2>>` | Appends errors | `command 2>> error.log` |
+| `&>` | Redirects stdout and stderr in Bash | `command &> output.log` |
+| `2>&1` | Redirects stderr to current stdout destination | `command > output.log 2>&1` |
+
+### Difference Between `>` and `>>`
+
+```bash
+echo "First line" > notes.txt
+echo "Second line" >> notes.txt
+```
+
+- `>` creates or overwrites a file.
+- `>>` creates or appends content to the end of a file.
+
+### Pipe Operator `|`
+
+A pipe sends the output of one command as input to another command.
+
+Example:
+
+```bash
+ls -l | grep ".txt"
+```
+
+Other examples:
+
+```bash
+cat file.txt | sort
+ps aux | grep nginx
+df -h | grep "/dev"
+```
+
+### Practical DevOps Example
+
+```bash
+grep -i "error" application.log | wc -l
+```
+
+Counts the number of lines containing the word error.
+
+---
+
+## 8. Linux Users and Groups
+
+Linux supports multiple users, each with different permissions.
+
+### Types of Users
+
+| User | Description |
+|---|---|
+| Root | Administrative user, UID 0 |
+| System User | Used by services and applications |
+| Normal User | Regular user account |
+
+### Important Files
+
+| File | Function |
+|---|---|
+| `/etc/passwd` | Stores user account information |
+| `/etc/shadow` | Stores password hashes and aging information |
+| `/etc/group` | Stores group information |
+| `/etc/gshadow` | Stores secure group information |
+
+### User Information Commands
+
+| Command | Function |
+|---|---|
+| `whoami` | Displays current username |
+| `id` | Displays user and group IDs |
+| `who` | Displays logged-in users |
+| `last` | Displays login history |
+| `cat /etc/passwd` | Displays user account information |
+| `cat /etc/group` | Displays group information |
+
+### User Management Commands
+
+| Command | Function |
+|---|---|
+| `useradd username` | Creates a user |
+| `adduser username` | Interactive user creation on supported distributions |
+| `passwd username` | Sets or changes password |
+| `usermod` | Modifies an existing user |
+| `userdel username` | Deletes a user |
+| `userdel -r username` | Deletes user and home directory |
+| `su username` | Switches to another user |
+| `su - username` | Switches user with login environment |
+
+Examples:
+
+```bash
+sudo useradd aditya
+sudo passwd aditya
+id aditya
+```
+
+Modify user:
+
+```bash
+sudo usermod -aG wheel aditya
+```
+
+On Ubuntu/Debian, the administrative group is generally `sudo` instead of `wheel`.
+
+### Group Management Commands
+
+| Command | Function |
+|---|---|
+| `groupadd` | Creates a group |
+| `groupmod` | Modifies a group |
+| `groupdel` | Deletes a group |
+| `groups` | Displays user's groups |
+| `gpasswd -a` | Adds a user to a group |
+| `gpasswd -d` | Removes a user from a group |
+
+Examples:
+
+```bash
+sudo groupadd devops
+sudo usermod -aG devops aditya
+groups aditya
+```
+
+### Understanding `-aG`
+
+```bash
+sudo usermod -aG devops aditya
+```
+
+- `-a` = Append
+- `-G` = Supplementary groups
+- `devops` = Group name
+- `aditya` = Username
+
+Use `-aG` when adding a supplementary group to avoid replacing existing supplementary group memberships.
+
+---
+
+## 9. Linux File Permissions
+
+Linux permissions control who can read, write and execute files.
+
+### Three Permission Categories
+
+| Category | Meaning |
+|---|---|
+| User (u) | File owner |
+| Group (g) | Members of file group |
+| Others (o) | Everyone else |
+
+### Permission Types
+
+| Permission | Symbol | Numeric Value | Function |
+|---|---|---|---|
+| Read | `r` | 4 | Read file contents |
+| Write | `w` | 2 | Modify file contents |
+| Execute | `x` | 1 | Execute file or traverse directory |
+
+### Understanding `ls -l`
+
+Example:
+
+```text
+-rwxr-xr--
+```
+
+Breakdown:
+
+```text
+-    rwx    r-x    r--
+     user   group  others
+```
+
+### chmod Command
+
+`chmod` changes file permissions.
+
+#### Numeric Method
+
+| Number | Permission |
+|---|---|
+| 0 | No permission |
+| 1 | Execute |
+| 2 | Write |
+| 3 | Write + Execute |
+| 4 | Read |
+| 5 | Read + Execute |
+| 6 | Read + Write |
+| 7 | Read + Write + Execute |
+
+Examples:
+
+```bash
+chmod 755 script.sh
+chmod 644 notes.txt
+chmod 700 private.sh
+chmod 777 file.txt
+```
+
+| Permission | Owner | Group | Others |
+|---|---|---|---|
+| `755` | rwx | r-x | r-x |
+| `644` | rw- | r-- | r-- |
+| `700` | rwx | --- | --- |
+| `777` | rwx | rwx | rwx |
+
+#### Symbolic Method
+
+```bash
+chmod u+x script.sh
+chmod g+w file.txt
+chmod o-r file.txt
+chmod a+r file.txt
+```
+
+| Symbol | Meaning |
+|---|---|
+| `u` | User |
+| `g` | Group |
+| `o` | Others |
+| `a` | All |
+| `+` | Add permission |
+| `-` | Remove permission |
+| `=` | Set exact permission |
+
+### chown Command
+
+`chown` changes file ownership.
+
+```bash
+sudo chown aditya file.txt
+sudo chown aditya:devops file.txt
+sudo chown -R aditya:devops project/
+```
+
+### chgrp Command
+
+Changes group ownership.
+
+```bash
+sudo chgrp devops file.txt
+```
+
+### chmod vs chown
+
+- `chmod` changes permissions.
+- `chown` changes ownership.
+- `chgrp` changes group ownership.
+
+---
+
+## 10. Sudo and Root User
+
+`sudo` allows authorized users to execute commands with elevated privileges.
+
+### Important Commands
+
+| Command | Function |
+|---|---|
+| `sudo command` | Executes command with elevated privileges |
+| `sudo -i` | Opens an interactive root login shell |
+| `sudo -s` | Opens a root shell |
+| `sudo su` | Switches to root through sudo |
+| `sudo -l` | Lists permitted sudo commands |
+| `sudo visudo` | Safely edits sudoers configuration |
+| `exit` | Leaves current shell |
+
+Example:
+
+```bash
+sudo apt update
+```
+
+### sudo -i vs sudo su
+
+| sudo -i | sudo su |
+|---|---|
+| Starts a root login shell | Switches to root |
+| Loads root login environment | Environment depends on invocation |
+| Useful for a root login shell | Commonly used for switching users |
+
+### Sudoers File
+
+The sudo configuration is stored in:
+
+```bash
+/etc/sudoers
+```
+
+Edit safely using:
+
+```bash
+sudo visudo
+```
+
+`visudo` checks syntax before saving.
+
+---
+
+## 11. Linux Package Management
+
+Package management allows us to install, update and remove software.
+
+Different distributions use different package managers.
+
+| Distribution | Package Manager |
+|---|---|
+| Ubuntu | APT |
+| Debian | APT |
+| CentOS/RHEL/Rocky | DNF |
+| Older CentOS/RHEL | YUM |
+| Arch Linux | Pacman |
+
+### Ubuntu/Debian Commands
+
+| Command | Function |
+|---|---|
+| `sudo apt update` | Updates package lists |
+| `sudo apt upgrade` | Upgrades installed packages |
+| `sudo apt install vim` | Installs Vim |
+| `sudo apt remove vim` | Removes a package |
+| `sudo apt purge vim` | Removes package and system configuration |
+| `sudo apt autoremove` | Removes unused dependencies |
+| `apt search nginx` | Searches packages |
+| `apt show nginx` | Shows package information |
+| `dpkg -l` | Lists installed packages |
+| `dpkg -i package.deb` | Installs local Debian package |
+
+### CentOS/RHEL/Rocky Commands
+
+| Command | Function |
+|---|---|
+| `sudo dnf check-update` | Checks available updates |
+| `sudo dnf update` | Updates installed packages |
+| `sudo dnf install vim` | Installs Vim |
+| `sudo dnf remove vim` | Removes Vim |
+| `dnf search nginx` | Searches packages |
+| `dnf info nginx` | Displays package information |
+| `rpm -qa` | Lists installed RPM packages |
+| `rpm -ivh package.rpm` | Installs RPM package |
+| `rpm -e package` | Removes RPM package |
+
+### APT vs DNF vs RPM
+
+- APT and DNF manage repositories and dependencies.
+- RPM is a package format and lower-level package management tool.
+- `dpkg` is the lower-level Debian package management tool.
+
+**Important:** `apt update` updates package lists, not installed software. `apt upgrade` upgrades installed packages.
+
+---
+
+## 12. Linux Services
+
+A service is a background program that provides a system or application function.
+
+Examples:
+
+- SSH
+- Apache
+- Nginx
+- MySQL
+- Jenkins
+- Docker
+
+Modern Linux distributions commonly use `systemd` to manage services.
+
+### systemctl Commands
+
+| Command | Function |
+|---|---|
+| `systemctl status nginx` | Checks service status |
+| `systemctl start nginx` | Starts service |
+| `systemctl stop nginx` | Stops service |
+| `systemctl restart nginx` | Restarts service |
+| `systemctl reload nginx` | Reloads configuration when supported |
+| `systemctl enable nginx` | Starts service automatically at boot |
+| `systemctl disable nginx` | Disables automatic startup |
+| `systemctl is-active nginx` | Checks if service is active |
+| `systemctl is-enabled nginx` | Checks if enabled at boot |
+| `systemctl list-units --type=service` | Lists loaded services |
+
+### Practical Example
+
+```bash
+sudo systemctl start nginx
+sudo systemctl enable nginx
+sudo systemctl status nginx
+```
+
+### Important Differences
+
+| Command | Meaning |
+|---|---|
+| `start` | Starts now |
+| `enable` | Starts automatically at boot |
+| `restart` | Stops and starts again |
+| `reload` | Reloads configuration without full restart, if supported |
+
+A service can be enabled but not currently running.
+
+---
+
+## 13. Linux Processes
+
+A process is an executing instance of a program.
+
+Examples:
+
+- Running Nginx
+- Running MySQL
+- Running Jenkins
+- Running a Python script
+
+### Important Process Terms
+
+| Term | Meaning |
+|---|---|
+| PID | Process ID |
+| PPID | Parent Process ID |
+| Parent Process | Process that creates another process |
+| Child Process | Process created by another process |
+| Foreground Process | Runs attached to terminal |
+| Background Process | Runs without occupying terminal |
+| Zombie Process | Finished process whose exit status has not been collected |
+| Orphan Process | Process whose parent has terminated |
+
+### Process Management Commands
+
+| Command | Function |
+|---|---|
+| `ps` | Displays processes |
+| `ps aux` | Displays detailed process list |
+| `ps -ef` | Displays full-format process list |
+| `top` | Live process monitoring |
+| `htop` | Interactive process monitoring |
+| `pidof nginx` | Finds process ID by program name |
+| `pgrep nginx` | Finds matching process IDs |
+| `kill PID` | Sends SIGTERM by default |
+| `kill -9 PID` | Sends SIGKILL |
+| `pkill nginx` | Sends signal to matching processes |
+| `jobs` | Lists shell background jobs |
+| `bg` | Resumes stopped job in background |
+| `fg` | Brings background job to foreground |
+| `nohup command &` | Runs command immune to terminal hangup |
+
+### Practical Examples
+
+```bash
+ps aux
+```
+
+Find Nginx:
+
+```bash
+ps aux | grep nginx
+```
+
+Find process ID:
+
+```bash
+pgrep nginx
+```
+
+Stop a process gracefully:
+
+```bash
+kill 1234
+```
+
+Forcefully terminate:
+
+```bash
+kill -9 1234
+```
+
+### kill vs kill -9
+
+- `kill` normally sends SIGTERM (15), allowing graceful termination.
+- `kill -9` sends SIGKILL (9), which cannot be caught or ignored.
+
+Use SIGTERM first. Use SIGKILL only when necessary.
+
+---
+
+## 14. Archiving and Compression
+
+Archiving combines multiple files into a single archive. Compression reduces file size.
+
+### tar Commands
+
+| Command | Function |
+|---|---|
+| `tar -cvf file.tar folder/` | Creates an archive |
+| `tar -xvf file.tar` | Extracts an archive |
+| `tar -tvf file.tar` | Lists archive contents |
+| `tar -czvf file.tar.gz folder/` | Creates gzip-compressed archive |
+| `tar -xzvf file.tar.gz` | Extracts gzip-compressed archive |
+| `tar -xvf file.tar -C /tmp` | Extracts into specified directory |
+
+### Understanding tar Options
+
+| Option | Function |
+|---|---|
+| `c` | Create archive |
+| `x` | Extract archive |
+| `v` | Verbose output |
+| `f` | Specify archive filename |
+| `z` | Use gzip compression |
+| `t` | List archive contents |
+
+### zip and unzip
+
+```bash
+zip backup.zip file.txt
+zip -r project.zip project/
+unzip project.zip
+unzip -l project.zip
+```
+
+| Command | Function |
+|---|---|
+| `zip` | Creates ZIP archives |
+| `zip -r` | Compresses directories recursively |
+| `unzip` | Extracts ZIP files |
+| `unzip -l` | Lists archive contents |
+
+### DevOps Backup Example
+
+```bash
+sudo tar -czvf jenkins-logs.tar.gz /var/log/jenkins
+```
+
+Creates a compressed archive of the Jenkins log directory.
+
+---
+
+## 15. Ubuntu System Commands
+
+### System Information
+
+| Command | Function |
+|---|---|
+| `uname` | Displays kernel name |
+| `uname -a` | Displays complete system information |
+| `uname -r` | Displays kernel version |
+| `hostname` | Displays hostname |
+| `hostnamectl` | Displays or manages hostname and OS information |
+| `cat /etc/os-release` | Displays OS distribution details |
+| `uptime` | Displays system running time |
+| `date` | Displays date and time |
+| `timedatectl` | Displays or manages system time |
+| `whoami` | Displays current username |
+
+### Disk and Memory Commands
+
+| Command | Function |
+|---|---|
+| `df -h` | Displays filesystem disk usage |
+| `du -sh folder/` | Displays folder size |
+| `du -h` | Displays file and directory sizes |
+| `free -h` | Displays memory usage |
+| `lsblk` | Displays block devices |
+| `blkid` | Displays block device identifiers |
+| `mount` | Displays or mounts filesystems |
+| `findmnt` | Displays mounted filesystems |
+
+### Network Commands
+
+| Command | Function |
+|---|---|
+| `ip addr` | Displays network interfaces and IP addresses |
+| `ip route` | Displays routing table |
+| `ping google.com` | Tests network connectivity |
+| `ss -tulnp` | Displays listening TCP/UDP sockets |
+| `curl URL` | Sends HTTP requests |
+| `wget URL` | Downloads files |
+| `hostname -I` | Displays assigned IP addresses |
+| `dig google.com` | Performs DNS lookup |
+| `nslookup google.com` | Queries DNS |
+
+### Troubleshooting Commands
+
+```bash
+df -h
+free -h
+top
+ip addr
+ss -tulnp
+systemctl status nginx
+journalctl -xe
+```
+
+These commands help investigate disk space, memory, processes, networking, services and system logs.
+
+---
+
+## 16. Other Essential Linux Commands
+
+| Command | Function | Example |
+|---|---|---|
+| `clear` | Clears terminal screen | `clear` |
+| `history` | Displays previous commands | `history` |
+| `which` | Shows executable location | `which vim` |
+| `whereis` | Finds binary, source and manual locations | `whereis vim` |
+| `type` | Identifies command type | `type cd` |
+| `man` | Opens command manual | `man ls` |
+| `whatis` | Gives short command description | `whatis ls` |
+| `echo` | Prints text or variable values | `echo Hello` |
+| `env` | Displays environment variables | `env` |
+| `export` | Sets environment variable | `export JAVA_HOME=/path` |
+| `alias` | Creates command shortcuts | `alias ll='ls -la'` |
+| `reboot` | Restarts system | `sudo reboot` |
+| `shutdown` | Shuts down system | `sudo shutdown now` |
+| `journalctl` | Displays systemd logs | `journalctl -xe` |
+| `dmesg` | Displays kernel messages | `dmesg` |
+| `crontab -e` | Edits scheduled jobs | `crontab -e` |
+
+---
+
+## 17. Important Commands for DevOps
+
+These combinations are useful when managing real Linux servers.
+
+| Task | Command |
+|---|---|
+| Check disk space | `df -h` |
+| Find large files | `find / -type f -size +100M 2>/dev/null` |
+| Check memory | `free -h` |
+| Monitor processes | `top` |
+| Find a running service | `ps aux \| grep nginx` |
+| Check open ports | `sudo ss -tulnp` |
+| Check service status | `systemctl status nginx` |
+| Follow application logs | `tail -f app.log` |
+| Search application errors | `grep -i "error" app.log` |
+| Find configuration files | `find /etc -name "*.conf"` |
+| Check user information | `id username` |
+| Check permissions | `ls -l filename` |
+| Change file ownership | `sudo chown user:group filename` |
+| Compress project directory | `tar -czvf project.tar.gz project/` |
+| Check system information | `uname -a` |
+
+---
+
+## 18. Linux Command Cheat Sheet
+
+| Category | Commands |
+|---|---|
+| Navigation | `pwd`, `ls`, `cd` |
+| File Creation | `touch`, `mkdir` |
+| File Management | `cp`, `mv`, `rm`, `rmdir` |
+| File Viewing | `cat`, `less`, `more`, `head`, `tail` |
+| Editing | `vim`, `nano` |
+| Searching | `grep`, `find`, `which` |
+| Filtering | `awk`, `sed`, `sort`, `uniq`, `cut` |
+| Redirection | `>`, `>>`, `<`, `2>` |
+| Pipe | `|` |
+| Users | `useradd`, `usermod`, `userdel`, `passwd` |
+| Groups | `groupadd`, `groupdel`, `groups` |
+| Permissions | `chmod`, `chown`, `chgrp` |
+| Privileges | `sudo`, `su`, `visudo` |
+| Packages | `apt`, `dnf`, `yum`, `rpm`, `dpkg` |
+| Services | `systemctl`, `service` |
+| Processes | `ps`, `top`, `kill`, `pgrep`, `pkill` |
+| Archive | `tar`, `zip`, `unzip` |
+| System | `uname`, `hostname`, `uptime`, `date` |
+| Storage | `df`, `du`, `lsblk`, `free` |
+| Networking | `ip`, `ping`, `curl`, `wget`, `ss` |
+| Logs | `journalctl`, `dmesg`, `tail` |
+
+---
+
+## 19. Practical Linux Lab Exercises
+
+Perform these exercises in your Ubuntu or CentOS virtual machine.
+
+### Lab 1 – Directory and File Management
+
+```bash
+mkdir devops
+cd devops
+
+mkdir linux git docker
+touch linux/commands.txt
+
+echo "Learning Linux for DevOps" > linux/commands.txt
+
+cat linux/commands.txt
+ls -R
+```
+
+### Lab 2 – Copy, Move and Rename
+
+```bash
+touch file1.txt
+
+cp file1.txt file2.txt
+
+mv file2.txt renamed.txt
+
+mkdir backup
+
+cp renamed.txt backup/
+
+ls -R
+```
+
+### Lab 3 – User and Group Management
+
+```bash
+sudo groupadd devops
+
+sudo useradd -m testuser
+
+sudo passwd testuser
+
+sudo usermod -aG devops testuser
+
+id testuser
+
+groups testuser
+```
+
+### Lab 4 – File Permissions
+
+```bash
+touch script.sh
+
+ls -l script.sh
+
+chmod 755 script.sh
+
+ls -l script.sh
+
+chmod 644 script.sh
+```
+
+### Lab 5 – Filters and Redirection
+
+```bash
+echo "Linux is important" > notes.txt
+
+echo "DevOps requires Linux" >> notes.txt
+
+cat notes.txt
+
+grep "Linux" notes.txt
+
+wc -l notes.txt
+
+sort notes.txt
+```
+
+### Lab 6 – Process Management
+
+```bash
+sleep 500 &
+
+jobs
+
+ps aux | grep sleep
+
+pgrep sleep
+```
+
+Terminate the process:
+
+```bash
+kill <PID>
+```
+
+Replace `<PID>` with the actual process ID.
+
+### Lab 7 – Archive and Compression
+
+```bash
+mkdir project
+
+touch project/app.txt
+touch project/config.txt
+
+tar -czvf project.tar.gz project/
+
+tar -tzvf project.tar.gz
+
+mkdir extracted
+
+tar -xzvf project.tar.gz -C extracted/
+```
+
+### Lab 8 – Service Management
+
+On Ubuntu:
+
+```bash
+sudo apt update
+sudo apt install nginx -y
+
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+sudo systemctl status nginx
+```
+
+Check whether Nginx is listening:
+
+```bash
+sudo ss -tulnp
+```
+
+---
+
+## 20. Linux Interview Questions
+
+### Basic Questions
+
+**1. What is Linux?**
+
+Linux is an open-source, Unix-like operating system used for servers, cloud computing and software development.
+
+**2. What is a kernel?**
+
+The kernel is the core component of an operating system. It manages hardware, memory, processes and system resources.
+
+**3. What is a shell?**
+
+A shell is a command interpreter that allows users to communicate with the operating system.
+
+**4. What is the difference between Linux and Ubuntu?**
+
+Linux refers to the kernel, while Ubuntu is a Linux distribution built around that kernel.
+
+**5. What is root?**
+
+Root is the superuser account with UID 0 and extensive administrative privileges.
+
+**6. What is the difference between `/` and `/root`?**
+
+`/` is the root of the filesystem. `/root` is the home directory of the root user.
+
+**7. What is a hidden file in Linux?**
+
+A file whose name starts with a dot (`.`).
+
+Examples:
+
+```bash
+.env
+.bashrc
+```
+
+Use `ls -a` to display hidden files.
+
+### Intermediate Questions
+
+**8. Difference between cp and mv?**
+
+- `cp` copies files.
+- `mv` moves or renames files.
+
+**9. Difference between > and >>?**
+
+- `>` overwrites a file.
+- `>>` appends to a file.
+
+**10. What is a pipe?**
+
+A pipe (`|`) passes the output of one command as input to another command.
+
+**11. Difference between grep and find?**
+
+- `grep` searches text inside files.
+- `find` searches for files and directories.
+
+**12. Difference between hard link and soft link?**
+
+A hard link refers to the same inode, while a symbolic link refers to another pathname.
+
+**13. Difference between chmod and chown?**
+
+- `chmod` changes permissions.
+- `chown` changes ownership.
+
+**14. Difference between sudo and su?**
+
+`sudo` executes commands with elevated privileges. `su` switches to another user account.
+
+**15. Difference between apt update and apt upgrade?**
+
+`apt update` refreshes package lists, while `apt upgrade` installs available package updates.
+
+### Advanced and Scenario-Based Questions
+
+**16. What is a PID?**
+
+PID stands for Process ID. It uniquely identifies a process.
+
+**17. What is a zombie process?**
+
+A process that has terminated but whose parent has not yet collected its exit status.
+
+**18. What is an orphan process?**
+
+A process whose parent has terminated before it.
+
+**19. Difference between kill and kill -9?**
+
+`kill` normally sends SIGTERM, allowing graceful termination. `kill -9` sends SIGKILL and immediately terminates the process.
+
+**20. What is systemctl?**
+
+It is a command-line utility used to manage services and other systemd units.
+
+**21. How do you check disk usage?**
+
+```bash
+df -h
+```
+
+**22. How do you check memory usage?**
+
+```bash
+free -h
+```
+
+**23. How do you check running processes?**
+
+```bash
+ps aux
+```
+
+**24. How do you check service logs?**
+
+```bash
+journalctl -u nginx
+```
+
+**25. How do you find a file in Linux?**
+
+```bash
+find / -name "filename.txt" 2>/dev/null
+```
+
+**26. What does chmod 755 mean?**
+
+Owner gets read, write and execute. Group and others get read and execute.
+
+**27. How do you make a script executable?**
+
+```bash
+chmod +x script.sh
+```
+
+**28. How do you check the Linux OS version?**
+
+```bash
+cat /etc/os-release
+```
+
+**29. How do you check the current IP address?**
+
+```bash
+ip addr
+```
+
+**30. How do you check which process is using a port?**
+
+```bash
+sudo ss -tulnp
+```
+
+### Real-World DevOps Scenarios
+
+| Scenario | Command or Solution |
+|---|---|
+| Website is not accessible | `systemctl status nginx` |
+| Server disk is full | `df -h`, `du -sh` |
+| Application is consuming too much memory | `top`, `free -h` |
+| Application logs show errors | `grep -i error app.log` |
+| Need to restart Jenkins | `sudo systemctl restart jenkins` |
+| Need to find a running process | `ps aux`, `pgrep` |
+| Need to give script execution permission | `chmod +x script.sh` |
+| Need to find a configuration file | `find /etc -name "*.conf"` |
+| Need to back up logs | `tar -czvf backup.tar.gz /var/log/` |
+| Need to add a developer to a group | `usermod -aG group username` |
+
+---
+
+## 21. Important Differences
+
+| Topic | First | Second |
+|---|---|---|
+| `>` vs `>>` | Overwrite | Append |
+| `cp` vs `mv` | Copy | Move/Rename |
+| `grep` vs `find` | Search content | Search files |
+| `chmod` vs `chown` | Change permissions | Change ownership |
+| `sudo` vs `su` | Elevated command execution | Switch user |
+| `apt update` vs `apt upgrade` | Refresh package lists | Upgrade packages |
+| `start` vs `enable` | Start service now | Start automatically at boot |
+| `kill` vs `kill -9` | Graceful termination request | Force termination |
+| Hard Link vs Soft Link | Same inode | Pathname reference |
+| `df` vs `du` | Filesystem usage | File/directory usage |
+| `head` vs `tail` | Beginning of file | End of file |
+| `tar` vs `zip` | Archive utility | Archive and compression utility |
+
+---
+
+## 22. Learning Checklist
+
+Use this checklist to track your Linux learning progress.
+
+- [ ] Understand Linux, kernel, shell and distributions.
+- [ ] Understand Linux filesystem hierarchy.
+- [ ] Practise pwd, ls, cd and navigation.
+- [ ] Practise mkdir, touch, cp, mv and rm.
+- [ ] Learn Vim modes and save/quit commands.
+- [ ] Understand Linux file types and symbolic links.
+- [ ] Practise grep, find, sed and awk.
+- [ ] Understand pipes and redirection.
+- [ ] Create users and groups.
+- [ ] Understand chmod, chown and file permissions.
+- [ ] Understand sudo and root access.
+- [ ] Install packages using APT and DNF.
+- [ ] Manage services using systemctl.
+- [ ] Monitor and terminate processes.
+- [ ] Create and extract tar and ZIP archives.
+- [ ] Practise Ubuntu system administration commands.
+- [ ] Complete all eight practical labs.
+- [ ] Complete the interview questions.
+
+---
+
+## Important Note: Practising Linux on macOS
+
+Since I use an Apple Silicon MacBook Air, it is important to distinguish macOS Terminal from Linux inside a virtual machine.
+
+| Task | macOS | Ubuntu Linux |
+|---|---|---|
+| Package installation | `brew install vim` | `sudo apt install vim` |
+| System information | `sw_vers` | `cat /etc/os-release` |
+| IP information | `ifconfig` | `ip addr` |
+| Package manager | Homebrew | APT |
+| Service management | `brew services` | `systemctl` |
+| Default shell | Usually zsh | Often bash |
+
+macOS Terminal is not itself a Linux environment. Practise Linux administration commands inside an Ubuntu or CentOS virtual machine.
+
+---
+
+## Learning Resources
+
+- [Decoding DevOps – Imran Teli (Udemy)](https://www.udemy.com/share/104Tz63@hlQ0ECY-DvY7pWlziISi0Ochha-nR7WoTCCOoJCqmFlwnwFt_nV8mfll44A9azCYrA==/)
+- [Linux Documentation](https://www.kernel.org/doc/)
+- [Ubuntu Documentation](https://documentation.ubuntu.com/)
+- [Red Hat Documentation](https://docs.redhat.com/)
+- [Linux man pages](https://man7.org/linux/man-pages/)
+
+---
+
+## Final Learning Goal
+
+Don't just memorize Linux commands. Run them in your virtual machine, understand their output, and practise troubleshooting.
+
+Linux is the foundation for learning:
+
+- Virtualization and Vagrant
+- Server Administration
+- Networking
+- Shell Scripting
+- Jenkins and CI/CD
+- Docker
+- Kubernetes
+- Cloud Computing (AWS)
+
+**Section 04 – Linux | Decoding DevOps**
+
+*Learning step by step, building practical DevOps skills.*
+
